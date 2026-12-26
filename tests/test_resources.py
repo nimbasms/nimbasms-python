@@ -312,6 +312,18 @@ class ExtensionsTests(unittest.TestCase):
         finally:
             os.remove(path)
 
+    def test_identifiers_stay_in_one_path_segment(self):
+        """Identifiers cannot reach another resource of the API."""
+        client = RecordingClient()
+        Extensions(client).get('../accounts?x=1')
+        self.assertEqual(client.calls[0]['uri'],
+                         f'{BASE}/extensions/..%2Faccounts%3Fx%3D1')
+        for identifier in (None, '', '.', '..'):
+            with self.assertRaises(ValueError):
+                Messages(client).retrieve(identifier)
+            with self.assertRaises(ValueError):
+                Extensions(client).delete_action('ext-1', identifier)
+
 
 if __name__ == '__main__':
     unittest.main()

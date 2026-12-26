@@ -1,6 +1,6 @@
 """Verification service."""
 
-from nimbasms.resources.base import BaseRest
+from nimbasms.resources.base import BaseRest, path_segment
 
 
 class Verifications(BaseRest):
@@ -70,6 +70,6 @@ class Verifications(BaseRest):
             raise ValueError('code is required')
         return self.request(
             method='PATCH',
-            uri=f'{self.resource_url}/{verificationid}',
+            uri=f'{self.resource_url}/{path_segment(verificationid)}',
             data={'code': code},
         )

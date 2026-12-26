@@ -1,5 +1,15 @@
 """Base resource managers shared by the Nimba SMS services."""
 
+from urllib.parse import quote
+
+
+def path_segment(value):
+    """Encode an identifier so that it stays a single segment of the URL."""
+    segment = '' if value is None else str(value)
+    if segment in ('', '.', '..'):
+        raise ValueError('The identifier is required and must be valid')
+    return quote(segment, safe='')
+
 
 class BaseRest:
     """

@@ -8,7 +8,6 @@ implementation and the response wrapper returned by every API call.
 import json
 import logging
 
-from urllib.parse import urlencode
 from requests import Request, Session, hooks
 from requests.adapters import HTTPAdapter
 
@@ -16,6 +15,8 @@ from nimbasms.exceptions import NimbaSMSException
 from nimbasms.version import __version__
 
 _logger = logging.getLogger('nimbasms')
+
+DEFAULT_TIMEOUT = 30
 
 
 class HttpClient:
@@ -68,8 +69,9 @@ class NimbaHttpClient(HttpClient):
     """
     General purpose HTTP Client for interacting with Nimba SMS API
     """
-    def __init__(self, pool_connections=True, request_hooks=None, timeout=None,
-                 logger=_logger, proxy=None, max_retries=None):
+    def __init__(self, pool_connections=True, request_hooks=None,
+                 timeout=DEFAULT_TIMEOUT, logger=_logger, proxy=None,
+                 max_retries=None):
         """
         Constructor for the NimbaHttpClient
 
@@ -151,13 +153,11 @@ class NimbaHttpClient(HttpClient):
         """
         self.logger.info('-- BEGIN Nimba SMS API Request --')
 
-        if kwargs['params']:
-            self.logger.info(
-                '%s Request: %s?%s',
-                kwargs['method'], kwargs['url'], urlencode(kwargs['params']))
-            self.logger.info('Query Params: %s', kwargs['params'])
-        else:
-            self.logger.info('%s Request: %s', kwargs['method'], kwargs['url'])
+        # Parameter values may hold phone numbers: only their names are logged.
+        self.logger.info(
+            '%s Request: %s (params: %s)',
+            kwargs['method'], kwargs['url'].split('?')[0],
+            sorted(kwargs['params'] or {}))
 
         if kwargs['headers']:
             self.logger.info('Headers:')
