@@ -1,6 +1,6 @@
 """Extension service."""
 
-from nimbasms.resources.base import PaginatedRest
+from nimbasms.resources.base import PaginatedRest, path_segment
 
 
 class Extensions(PaginatedRest):
@@ -49,7 +49,7 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='GET',
-            uri=f'{self.resource_url}/{extensionid}',
+            uri=f'{self.resource_url}/{path_segment(extensionid)}',
         )
 
     def update(self, extensionid, **fields):
@@ -61,7 +61,7 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='PATCH',
-            uri=f'{self.resource_url}/{extensionid}',
+            uri=f'{self.resource_url}/{path_segment(extensionid)}',
             data=self.payload(**fields),
         )
 
@@ -74,7 +74,7 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='POST',
-            uri=f'{self.resource_url}/{extensionid}/publish',
+            uri=f'{self.resource_url}/{path_segment(extensionid)}/publish',
             data={'is_published': is_published},
         )
 
@@ -87,7 +87,7 @@ class Extensions(PaginatedRest):
         :param int offset: Offset to begin request
         """
         return self.list_url(
-            f'{self.resource_url}/{extensionid}/actions',
+            f'{self.resource_url}/{path_segment(extensionid)}/actions',
             self.pagination(limit, offset),
         )
 
@@ -108,7 +108,7 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='POST',
-            uri=f'{self.resource_url}/{extensionid}/actions',
+            uri=f'{self.resource_url}/{path_segment(extensionid)}/actions',
             data=self.payload(
                 name=name,
                 method=method,
@@ -129,7 +129,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='GET',
-            uri=f'{self.resource_url}/{extensionid}/actions/{actionid}',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/actions/{path_segment(actionid)}'),
         )
 
     def update_action(self, extensionid, actionid, **fields):
@@ -142,7 +143,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='PATCH',
-            uri=f'{self.resource_url}/{extensionid}/actions/{actionid}',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/actions/{path_segment(actionid)}'),
             data=self.payload(**fields),
         )
 
@@ -155,7 +157,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='DELETE',
-            uri=f'{self.resource_url}/{extensionid}/actions/{actionid}',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/actions/{path_segment(actionid)}'),
         )
 
     def publish_action(self, extensionid, actionid, is_published=True):
@@ -168,7 +171,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='POST',
-            uri=f'{self.resource_url}/{extensionid}/actions/{actionid}/publish',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/actions/{path_segment(actionid)}/publish'),
             data={'is_published': is_published},
         )
 
@@ -185,7 +189,7 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='POST',
-            uri=f'{self.resource_url}/{extensionid}/pricing-plans',
+            uri=f'{self.resource_url}/{path_segment(extensionid)}/pricing-plans',
             data=self.payload(
                 name=name,
                 price=price,
@@ -204,7 +208,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='PATCH',
-            uri=f'{self.resource_url}/{extensionid}/pricing-plans/{pricingplanid}',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/pricing-plans/{path_segment(pricingplanid)}'),
             data=self.payload(**fields),
         )
 
@@ -217,7 +222,8 @@ class Extensions(PaginatedRest):
         """
         return self.request(
             method='DELETE',
-            uri=f'{self.resource_url}/{extensionid}/pricing-plans/{pricingplanid}',
+            uri=(f'{self.resource_url}/{path_segment(extensionid)}'
+                 f'/pricing-plans/{path_segment(pricingplanid)}'),
         )
 
     def upload_logo(self, extensionid, logo):
@@ -230,6 +236,6 @@ class Extensions(PaginatedRest):
         with open(logo, 'rb') as handle:
             return self.request(
                 method='PATCH',
-                uri=f'{self.resource_url}/{extensionid}/logo',
+                uri=f'{self.resource_url}/{path_segment(extensionid)}/logo',
                 files={'logo': handle},
             )

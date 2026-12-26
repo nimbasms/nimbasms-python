@@ -2,7 +2,7 @@
 
 from typing import List
 
-from nimbasms.resources.base import BaseRest
+from nimbasms.resources.base import BaseRest, path_segment
 
 
 class Messages(BaseRest):
@@ -55,7 +55,7 @@ class Messages(BaseRest):
         """
         return self.request(
             method='GET',
-            uri=f'{self.resource_url}/{messageid}',
+            uri=f'{self.resource_url}/{path_segment(messageid)}',
         )
 
     def get(self, messageid):
